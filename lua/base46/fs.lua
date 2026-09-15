@@ -16,7 +16,8 @@ local function dir_exists(dir)
     return true
   end
 
-  return vim.fn.isdirectory(normalized:gsub("/", "\\")) == 1
+  local windows_path = normalized:gsub("/", "\\")
+  return vim.fn.isdirectory(windows_path) == 1
 end
 
 function M.normalize_dir(path)
