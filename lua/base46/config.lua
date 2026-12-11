@@ -3,6 +3,7 @@ local fs = require("base46.fs")
 local M = {}
 
 local data_path = vim.fn.stdpath("data"):gsub("\\", "/")
+local current_cfg
 
 M.default_cfg = {
   autoswitch = false,
@@ -38,18 +39,20 @@ local function report_error(notify_error, message)
 end
 
 function M.get()
-  return vim.g.base46Cfg
+  return current_cfg or vim.g.base46Cfg
 end
 
 function M.setup(opts)
   opts = opts or {}
-  vim.g.base46Cfg = vim.tbl_deep_extend("force", vim.deepcopy(M.default_cfg), opts)
-  return vim.g.base46Cfg
+  current_cfg = vim.tbl_deep_extend("force", vim.deepcopy(M.default_cfg), opts)
+  vim.g.base46Cfg = current_cfg
+  return current_cfg
 end
 
 function M.merge(cfg)
-  vim.g.base46Cfg = vim.tbl_deep_extend("force", vim.g.base46Cfg or vim.deepcopy(M.default_cfg), cfg or {})
-  return vim.g.base46Cfg
+  current_cfg = vim.tbl_deep_extend("force", current_cfg or vim.g.base46Cfg or vim.deepcopy(M.default_cfg), cfg or {})
+  vim.g.base46Cfg = current_cfg
+  return current_cfg
 end
 
 function M.validate_background(background, notify_error)

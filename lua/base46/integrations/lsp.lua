@@ -21,7 +21,7 @@ function M.GetHighlight(themeColors)
     RenamerBorder = { fg = base30.red },
 
     LspInlayHint = {
-      bg = colorize(base30.black2, vim.o.bg == "dark" and 0 or 3),
+      bg = colorize(base30.black2, themeColors.type == "dark" and 0 or 3),
       fg = base30.light_grey,
     },
   }

@@ -26,30 +26,6 @@ local function blend(fg, bg, alpha)
   return string.format("#%02X%02X%02X", r, g, b)
 end
 
-local function shift(hex, lightness, saturation)
-  local new_hex = hex
-
-  if saturation and saturation ~= 0 then
-    new_hex = saturate(new_hex, saturation) or new_hex
-  end
-
-  if lightness and lightness ~= 0 then
-    new_hex = colorize(new_hex, lightness) or new_hex
-  end
-
-  return new_hex
-end
-
-local function pick(base30, names)
-  for _, name in ipairs(names) do
-    if base30[name] then
-      return base30[name]
-    end
-  end
-
-  return base30.white
-end
-
 function M.GetHighlight(themeColors)
   local base30 = themeColors.base_30
   local isLight = themeColors.type == "light"
@@ -93,6 +69,7 @@ function M.GetHighlight(themeColors)
   local hls = {
     StatusLine = { bg = statusline_bg, fg = subtle_fg },
     StatusLineNC = { bg = statusline_bg, fg = subtle_fg },
+    StatusLineRemote = { fg = contrast_fg, bg = base30.orange, bold = true },
 
     -- Sequence Left: Mode (Solid) -> File (Neutral) -> FileSize (Flat) -> Git (Purple Tint)
     St_file = { fg = text_fg, bg = neutral_bg, bold = true },

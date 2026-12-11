@@ -61,7 +61,8 @@ function M.setup(opts)
     vim.api.nvim_create_autocmd("VimEnter", {
       callback = function()
         autoswitch.start(config.get().themeCfg, function()
-          if config.load_theme_conf(notify_error) then
+          local prev_theme = vim.deepcopy(config.get().theme)
+          if config.load_theme_conf(notify_error) and not vim.deep_equal(prev_theme, config.get().theme) then
             M.SetBackground(config.get().theme.background, true)
           end
         end, notify_error)

@@ -1,3 +1,5 @@
+local uv = vim.uv
+
 local M = {}
 
 local function report_error(notify_error, message)
@@ -7,17 +9,13 @@ local function report_error(notify_error, message)
 end
 
 local function dir_exists(dir)
-  if vim.fn.isdirectory(dir) == 1 then
-    return true
+  if not dir or dir == "" then
+    return false
   end
 
   local normalized = M.normalize_dir(dir)
-  if vim.fn.isdirectory(normalized) == 1 then
-    return true
-  end
-
-  local windows_path = normalized:gsub("/", "\\")
-  return vim.fn.isdirectory(windows_path) == 1
+  local stat = uv.fs_stat(normalized ~= "" and normalized or dir)
+  return stat ~= nil and stat.type == "directory"
 end
 
 function M.normalize_dir(path)
@@ -34,9 +32,14 @@ function M.ensure_parent_dir(file_path)
     return true
   end
 
-  local ok, result = pcall(vim.fn.mkdir, dir, "p")
-  if ok then
-    return result == 1 or dir_exists(dir)
+  local ok, result = pcall(vim.fs.mkdir, dir, { parents = true })
+  if ok and result then
+    return true
+  end
+
+  local fn_ok, fn_result = pcall(vim.fn.mkdir, dir, "p")
+  if fn_ok and fn_result == 1 then
+    return true
   end
 
   return dir_exists(dir)

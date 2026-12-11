@@ -7,11 +7,12 @@ function M.GetHighlight(themeColors)
     ["@variable"] = { fg = base16.base05 },
     ["@variable.builtin"] = { fg = base16.base09 },
     ["@variable.parameter"] = { fg = base16.base08 },
+    ["@variable.parameter.builtin"] = { fg = base16.base09 },
     ["@variable.member"] = { fg = base16.base08 },
     ["@variable.member.key"] = { fg = base16.base08 },
 
     ["@module"] = { fg = base16.base08 },
-    -- ["@module.builtin"] = { fg = theme.base08 },
+    ["@module.builtin"] = { fg = base16.base09 },
 
     ["@constant"] = { fg = base16.base08 },
     ["@constant.builtin"] = { fg = base16.base09 },
@@ -19,9 +20,10 @@ function M.GetHighlight(themeColors)
 
     ["@string"] = { fg = base16.base0B },
     ["@string.regex"] = { fg = base16.base0C },
+    ["@string.regexp"] = { fg = base16.base0C },
     ["@string.escape"] = { fg = base16.base0C },
     ["@character"] = { fg = base16.base08 },
-    -- ["@character.special"] = { fg = theme.base08 },
+    ["@character.special"] = { fg = base16.base08 },
     ["@number"] = { fg = base16.base09 },
     ["@number.float"] = { fg = base16.base09 },
 

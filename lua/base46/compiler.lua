@@ -8,6 +8,7 @@ local module_cache = {
   integrations = {},
 }
 
+local COMPILER_VERSION = 2
 local compiled_signatures = {}
 
 local color_keys = {
@@ -116,13 +117,25 @@ local function normalize_highlights(highlights, theme_colors)
   return normalized
 end
 
+local function merge_into(target, source)
+  for group, attrs in pairs(source) do
+    target[group] = attrs
+  end
+  return target
+end
+
 local function merge_user_highlights(highlights, theme_colors, cfg)
   local highlight_cfg = cfg.highlight or {}
   local hl_add = normalize_highlights(highlight_cfg.hl_add, theme_colors)
   local hl_override = normalize_highlights(highlight_cfg.hl_override, theme_colors)
 
-  highlights = vim.tbl_deep_extend("keep", highlights, hl_add)
-  return vim.tbl_deep_extend("force", highlights, hl_override)
+  for group, attrs in pairs(hl_add) do
+    if highlights[group] == nil then
+      highlights[group] = attrs
+    end
+  end
+
+  return merge_into(highlights, hl_override)
 end
 
 local function build_highlights(theme_colors, cfg, notify_error)
@@ -133,11 +146,11 @@ local function build_highlights(theme_colors, cfg, notify_error)
     if integration_mod then
       local ok, integration_hls = pcall(integration_mod.GetHighlight, theme_colors)
       if ok then
-        highlights = vim.tbl_deep_extend("force", highlights, normalize_highlights(integration_hls, theme_colors))
+        merge_into(highlights, normalize_highlights(integration_hls, theme_colors))
 
         local polish_hl = theme_colors.polish_hl and theme_colors.polish_hl[integration_name]
         if polish_hl ~= nil then
-          highlights = vim.tbl_deep_extend("force", highlights, normalize_highlights(polish_hl, theme_colors))
+          merge_into(highlights, normalize_highlights(polish_hl, theme_colors))
         end
       else
         report_error(
@@ -237,6 +250,7 @@ end
 
 local function get_compile_signature(theme, theme_colors, cfg)
   local signature_payload = {
+    version = COMPILER_VERSION,
     theme = theme,
     integrations = cfg.integrations,
     changed_theme = cfg.changed_themes and cfg.changed_themes[theme],
@@ -249,11 +263,7 @@ end
 
 local function persist_signature(cfg, theme, signature)
   local sig_path = get_theme_cache_path(cfg, theme) .. ".sig"
-  local file = io.open(sig_path, "w")
-  if file then
-    file:write(signature)
-    file:close()
-  end
+  fs.write_file(signature, sig_path)
 end
 
 local function read_persisted_signature(cfg, theme)

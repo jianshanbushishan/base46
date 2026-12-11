@@ -25,6 +25,8 @@ function M.GetHighlight(themeColors)
 
     -- floating windows
     FloatBorder = { fg = base30.blue, bg = base30.darker_black },
+    FloatTitle = { fg = base30.blue, bg = base30.darker_black, bold = true },
+    FloatFooter = { fg = base30.grey_fg, bg = base30.darker_black },
     NormalFloat = { bg = base30.darker_black },
 
     SnacksPickerInputTitle = { fg = base30.blue, bg = base30.darker_black },
@@ -157,6 +159,27 @@ function M.GetHighlight(themeColors)
       fg = base16.base03,
     },
 
+    Dimmed = {
+      fg = base30.grey_fg,
+    },
+
+    MCursor = {
+      fg = base16.base00,
+      bg = base30.orange,
+    },
+
+    MCursorVisual = {
+      bg = base16.base02,
+    },
+
+    CursorLineFold = {
+      link = "FoldColumn",
+    },
+
+    CursorLineSign = {
+      link = "SignColumn",
+    },
+
     SignColumn = {
       fg = base16.base03,
       sp = "NONE",
@@ -216,7 +239,7 @@ function M.GetHighlight(themeColors)
 
     LazyButton = {
       bg = base30.one_bg,
-      fg = colorize(base30.light_grey, vim.o.bg == "dark" and 10 or -20),
+      fg = colorize(base30.light_grey, themeColors.type == "dark" and 10 or -20),
     },
 
     LazyH2 = {
